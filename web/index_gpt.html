@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Template | GPT Streaming UI</title>
+    <link rel="stylesheet" href="style_gpt.css?v=1.1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <div class="new-chat-btn" id="new-chat-btn">
+                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Chat
+            </div>
+            <div class="clear-all-btn" id="clear-all-btn" title="Clear All Sessions">
+                <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            </div>
+        </div>
+        
+        <div class="chat-history" id="chat-history">
+            <!-- History items will be injected here -->
+        </div>
+
+        <div class="sidebar-footer">
+            <p>
+                © 2026 AI Agent Template
+                <span class="settings-icon" id="settings-icon" title="Settings">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="12" width="12" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </span>
+            </p>
+            <div class="settings-menu" id="settings-menu">
+                <div class="settings-header">Developer Tools</div>
+                <div class="settings-item toggle-wrapper">
+                    <div class="toggle-label">
+                        <b>Raw Mode</b>
+                        <small>Inspect JSON & Metadata</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="raw-mode-checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for JSON Display -->
+    <div id="json-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Session State JSON</h3>
+                <span class="close-modal" id="close-modal">&times;</span>
+            </div>
+            <pre id="json-display"></pre>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="messages-container" id="messages-container">
+            <div class="empty-state" id="empty-state">
+                <h1>AI Agent Template</h1>
+                <p>How can I help you today?</p>
+                
+                <div class="suggestions">
+                    <div class="suggestion-card" onclick="sendSuggestion('Explain quantum computing in simple terms')">
+                        <b>Quantum Computing</b>
+                        <span>Simplified explanation for beginners</span>
+                    </div>
+                    <div class="suggestion-card" onclick="sendSuggestion('Write a Python script for web scraping')">
+                        <b>Python Scripting</b>
+                        <span>Web scraping examples and best practices</span>
+                    </div>
+                    <div class="suggestion-card" onclick="sendSuggestion('Draft a professional email for a job application')">
+                        <b>Professional Writing</b>
+                        <span>Job application email templates</span>
+                    </div>
+                    <div class="suggestion-card" onclick="sendSuggestion('How to build an AI Agent with LangGraph?')">
+                        <b>AI Engineering</b>
+                        <span>Building intelligent agent workflows</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Messages will be injected here -->
+        </div>
+
+        <div class="input-area">
+            <div class="input-container">
+                <textarea id="user-input" placeholder="Type a message..." rows="1"></textarea>
+                <button id="send-btn" disabled>
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="16" width="16" xmlns="http://www.w3.org/2000/svg"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script_gpt.js?v=1.1.0"></script>
+</body>
+</html>
