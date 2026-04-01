@@ -276,7 +276,8 @@ document.addEventListener('DOMContentLoaded', () => {
             avatarDiv.classList.add('user-avatar');
             avatarDiv.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>`;
         } else {
-            avatarDiv.innerHTML = `<img src="LV.png" alt="Bot">`;
+            avatarDiv.classList.add('bot-avatar');
+            avatarDiv.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" style="color: white;"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm0 2c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm4 4v2h-8V8h8zm0 4v2h-8v-2h8z"/></svg>`;
         }
         
         const textWrapper = document.createElement('div');
